@@ -19,6 +19,8 @@ alias gr 'git rm'
 
 starship init fish | source
 
+bind enter __q_enter
+
 fish_add_path ~/.local/bin ~/.cargo/bin
 
 if test (uname) = Linux

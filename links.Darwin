@@ -4,6 +4,7 @@ aerospace                  ~/.config/aerospace
 alacritty                  ~/.config/alacritty
 alacritty/macos.toml       ~/.config/alacritty-os.toml
 fish                       ~/.config/fish
+aichat                     ~/.config/aichat
 kanata                     ~/.config/kanata
 nvim                       ~/.config/nvim
 
