@@ -1,0 +1,19 @@
+model: claude:claude-haiku-5-5
+stream: false
+save: false
+highlight: false
+clients:
+  - type: claude
+    models:
+      - name: claude-haiku-5-5
+        max_input_tokens: 1000000
+        max_output_tokens: 2048
+        require_max_tokens: true
+    patch:
+      chat_completions:
+        '.*':
+          body:
+            output_config:
+              effort: low
+            thinking:
+              type: disabled
