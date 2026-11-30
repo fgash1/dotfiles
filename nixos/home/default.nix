@@ -54,7 +54,6 @@ in
     package = pkgs.adwaita-icon-theme;
     name = "Adwaita";
     size = 24;
-    x11.enable = true;
     gtk.enable = true;
   };
 
@@ -64,10 +63,8 @@ in
       name = "Arc-Dark";
       package = pkgs.arc-theme;
     };
-    iconTheme = {
-      name = "Papirus-Dark";
-      package = pkgs.papirus-icon-theme;
-    };
+    # The system profile ships Papirus with an icon cache; a second uncached copy here made GTK apps scan it at startup
+    iconTheme.name = "Papirus-Dark";
   };
 
   systemd.user.services.kanata = {

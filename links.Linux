@@ -1,8 +1,7 @@
 # src (relative to repo)   dst
 
-i3                         ~/.config/i3
-polybar                    ~/.config/polybar
-picom                      ~/.config/picom
+hypr                       ~/.config/hypr
+waybar                     ~/.config/waybar
 ranger                     ~/.config/ranger
 alacritty                  ~/.config/alacritty
 alacritty/linux.toml       ~/.config/alacritty-os.toml
@@ -10,14 +9,11 @@ fish                       ~/.config/fish
 aichat                     ~/.config/aichat
 nvim                       ~/.config/nvim
 rofi                       ~/.config/rofi
-feh                        ~/.config/feh
 kanata                     ~/.config/kanata
-autorandr                  ~/.config/autorandr
 
 code-flags.conf            ~/.config/code-flags.conf
 starship.toml              ~/.config/starship.toml
 .tmux.conf                 ~/.tmux.conf
-.xinitrc                   ~/.xinitrc
 .prettierrc                ~/.prettierrc
 git/config                 ~/.config/git/config
 git/ignore                 ~/.config/git/ignore

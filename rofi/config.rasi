@@ -1,5 +1,5 @@
 configuration {
-    font: "Source Code Pro 12";
+    font: "JetBrainsMono Nerd Font 12";
     dpi: 0;
 }
 

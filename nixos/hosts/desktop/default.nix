@@ -18,10 +18,7 @@
   ];
   networking.enableIPv6 = false;
 
-  # NVIDIA derives ~101 DPI from EDID; pin 96 so rofi (dpi: 0) keeps its previous size
-  services.xserver.dpi = 96;
-
-  # GTX 1050 is Pascal, which the 590+ drivers dropped
+  # GTX 1050 is Pascal, which the 590+ drivers dropped; this option still selects the driver without X
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
     package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
@@ -43,6 +40,7 @@
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "nvidia";
     NVD_BACKEND = "direct";
+    __GLX_VENDOR_LIBRARY_NAME = "nvidia";
     MOZ_DISABLE_RDD_SANDBOX = "1";
   };
   programs.firefox.preferences = {
@@ -51,7 +49,6 @@
     "media.ffmpeg.vaapi.enabled" = true;
     "media.hardware-video-decoding.force-enabled" = true;
     "media.av1.enabled" = false;
-    "gfx.x11-egl.force-enabled" = true;
     "widget.dmabuf.force-enabled" = true;
   };
 

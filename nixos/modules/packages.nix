@@ -18,6 +18,7 @@
     git-filter-repo
     gotop
     htop
+    imagemagick
     jq
     killall
     lshw
@@ -72,35 +73,23 @@
     vulkan-tools
 
     alacritty
+    neovide
     arc-theme
-    feh
-    haskellPackages.greenclip
     kitty
-    lxappearance
     networkmanagerapplet
     numix-icon-theme
     pamixer
     papirus-icon-theme
-    picom
     playerctl
-    (polybar.override { pulseSupport = true; })
     pulseaudio
     rofi
-    shutter
     swappy
-    xclip
-    xcolor
-    xdotool
-    xdpyinfo
-    xev
-    xkill
-    xprop
-    xrandr
-    xset
-    xsetroot
-    xss-lock
-    xhost
-    xwininfo
+    swaybg
+    grim
+    imv
+    slurp
+    wl-clipboard
+    waybar
 
     audacity
     chromium

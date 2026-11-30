@@ -2,19 +2,16 @@
 
 One branch for both NixOS and macOS; OS-specific bits are handled per OS (see below).
 
--   i3 - Tiling window manager (Linux).
+-   Hyprland - Wayland compositor and tiling window manager (Linux).
 -   AeroSpace - Tiling window manager (macOS).
--   picom - Xorg display compositor (Linux).
--   Polybar - Highly customizable status bar (Linux).
+-   Waybar - Status bar (Linux).
 -   alacritty - Fast GPU-accelerated terminal.
 -   fish (shell) + starship (customizable prompt).
 -   Neovim - Vim fork (fully configured with LSPs, linters,
     parsers, auto-complete, and a bunch of plugins).
 -   rofi - Application launcher and dmenu replacement (Linux).
 -   ranger - Terminal file manager (Linux).
--   feh - Wallpaper setter (Linux).
 -   kanata - Key remapper (home row mods, caps-word, navigation layer).
--   autorandr - Per-machine monitor layouts (Linux).
 -   tmux - Terminal multiplexer.
 -   Claude Code (`.claude/`) and Codex CLI (`.codex/`) agent tooling.
 -   NixOS (`flake.nix`, `nixos/`) - System and home-manager config for my laptop and desktop.

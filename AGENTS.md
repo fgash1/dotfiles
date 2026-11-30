@@ -4,10 +4,10 @@
 
 This repository stores personal dotfiles for NixOS and macOS, plus agent
 configuration. Top-level directories map directly to target config locations,
-usually under `~/.config`. Examples: `i3/`, `polybar/`, `picom/`, `alacritty/`,
-`fish/`, `nvim/`, `ranger/`, `rofi/`, `feh/`, `kanata/`, and `autorandr/`. Shared
+usually under `~/.config`. Examples: `hypr/`, `waybar/`, `alacritty/`,
+`fish/`, `nvim/`, `ranger/`, `rofi/`, and `kanata/`. Shared
 single-file configs live at the root, such as `starship.toml`, `.tmux.conf`,
-`.xinitrc`, and `.prettierrc`. Agent-related files are grouped under `.claude/`,
+and `.prettierrc`. Agent-related files are grouped under `.claude/`,
 `.codex/`, and `.agents/`. Images and other visual assets belong in `images/`.
 
 The NixOS system is a flake: `flake.nix` builds the `laptop` and `desktop` hosts
@@ -44,7 +44,7 @@ variables, and prefer small helper functions like `lns()` in `install.sh`.
 
 No automated test suite is defined. Test by loading the affected application:
 start a new Fish shell after editing `fish/`, run Neovim after editing `nvim/`,
-reload i3/polybar after window-manager changes, and build the affected host
+run `hyprctl reload` after Hyprland changes, and build the affected host
 after editing `flake.nix` or `nixos/`. For scripts, run:
 
 ```bash
@@ -64,7 +64,7 @@ tool or directory when useful.
 
 Pull requests should explain the changed tool, list manual validation performed,
 and note any new dependency or package requirement. Include screenshots only for
-visual changes such as `i3`, `polybar`, `rofi`, or terminal theme updates.
+visual changes such as `hypr`, `waybar`, `rofi`, or terminal theme updates.
 
 ## Security & Configuration Tips
 
