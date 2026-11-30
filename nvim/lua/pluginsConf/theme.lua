@@ -2,7 +2,7 @@
 require("tokyonight").setup({
 	style = "night", -- `storm`, `moon`,`night` and `day`
 	light_style = "day", -- The theme is used when the background is set to light
-	transparent = false,
+	transparent = not vim.g.neovide,
 	styles = {
 		comments = { italic = false },
 		keywords = { italic = false },
