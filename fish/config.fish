@@ -24,5 +24,5 @@ bind enter __q_enter
 fish_add_path ~/.local/bin ~/.cargo/bin
 
 if test (uname) = Linux
-    alias s startx
+    alias s start-hyprland
 end

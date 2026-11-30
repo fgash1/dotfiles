@@ -1,23 +1,10 @@
 { pkgs, ... }:
 {
-  services.xserver = {
+  programs.hyprland = {
     enable = true;
-    displayManager.startx.enable = true;
-    windowManager.i3.enable = true;
-    xkb.layout = "us";
-    inputClassSections = [
-      ''
-        Identifier "keyboard-repeat"
-        MatchIsKeyboard "on"
-        Option "AutoRepeat" "300 16"
-      ''
-    ];
+    # matches the package default, so the build comes from cache.nixos.org instead of compiling
+    withUWSM = true;
   };
-
-  services.autorandr.enable = true;
-
-  # i3lock-color scales the wallpaper onto the lock screen; plain i3lock only tiles it
-  programs.i3lock.package = pkgs.i3lock-color;
 
   security.rtkit.enable = true;
   services.pipewire = {
@@ -68,10 +55,9 @@
     config.common.default = "*";
   };
 
-  fonts.fontconfig.defaultFonts.monospace = [ "SauceCodePro Nerd Font" ];
+  fonts.fontconfig.defaultFonts.monospace = [ "JetBrainsMono Nerd Font" ];
   fonts.packages = with pkgs; [
-    nerd-fonts.sauce-code-pro
-    source-code-pro
+    nerd-fonts.jetbrains-mono
     noto-fonts
     dejavu_fonts
     font-awesome
