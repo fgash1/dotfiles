@@ -2,10 +2,11 @@
 import = ["~/.config/alacritty-os.toml", "~/.config/alacritty-host.toml"]
 
 [font.normal]
-family = "SauceCodePro Nerd Font"
+family = "JetBrainsMono Nerd Font"
 
 [window]
 dynamic_padding = true
+opacity = 0.85
 
 [colors.primary]
 background = "#1a1b26"
