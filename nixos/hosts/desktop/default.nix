@@ -66,7 +66,11 @@
     "rtw88_core"
   ];
   # The card's Bluetooth half sometimes fails to resume from USB autosuspend (error -71) and stays dead until a cold boot
-  boot.extraModprobeConfig = "options btusb enable_autosuspend=n";
+  # 8821ce ignores NM/cfg80211 powersave; its own LPS can leave the card associated but silent
+  boot.extraModprobeConfig = ''
+    options btusb enable_autosuspend=n
+    options 8821ce rtw_power_mgnt=0
+  '';
 
   virtualisation.virtualbox.host.enable = true;
   users.users.fatjon.extraGroups = [ "vboxusers" ];
