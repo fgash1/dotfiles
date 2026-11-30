@@ -1,5 +1,6 @@
-require'nvim-treesitter'.install {
+local languages = {
 	"c",
+	"cpp",
 	"lua",
 	"vim",
 	"vimdoc",
@@ -17,27 +18,12 @@ require'nvim-treesitter'.install {
 	"markdown_inline",
 }
 
+require("nvim-treesitter").install(languages)
+
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = {
-		"c",
-		"lua",
-		"vim",
-		"vimdoc",
-		"query",
-		"javascript",
-		"typescript",
-		"php",
-		"java",
-		"python",
-		"html",
-		"css",
-		"scss",
-		"twig",
-		"markdown",
-		"markdown_inline",
-	},
+	pattern = languages,
 	callback = function()
 		vim.treesitter.start()
-        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 	end,
 })
