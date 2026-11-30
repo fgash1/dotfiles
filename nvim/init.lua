@@ -1,4 +1,5 @@
 require("sets")
+require("neovide")
 require("keymaps")
 require("plugins")
 require("pluginsConf")
