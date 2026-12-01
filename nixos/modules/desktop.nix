@@ -6,6 +6,8 @@
     withUWSM = true;
   };
   programs.hyprlock.enable = true;
+  systemd.packages = [ pkgs.hyprpolkitagent ];
+  systemd.user.services.hyprpolkitagent.wantedBy = [ "graphical-session.target" ];
 
   security.rtkit.enable = true;
   services.pipewire = {
