@@ -12,6 +12,8 @@
     alsa.enable = true;
     pulse.enable = true;
     jack.enable = true;
+    # The X11 bell module segfaults PipeWire when XWayland exits at logout
+    extraConfig.pipewire."99-no-x11-bell"."context.properties"."module.x11.bell" = false;
   };
 
   qt = {
