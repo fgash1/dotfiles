@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# PostToolUse(Edit|Write): format the touched file with the project's
-# formatter if it is installed. Silent on success, never blocks.
+# PostToolUse(Edit|Write): never blocks, even when formatting fails
 
 file="$(jq -r '.tool_input.file_path // ""')"
 [ -z "$file" ] || [ ! -f "$file" ] && exit 0

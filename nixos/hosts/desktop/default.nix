@@ -18,7 +18,7 @@
   ];
   networking.enableIPv6 = false;
 
-  # GTX 1050 is Pascal, which the 590+ drivers dropped; this option still selects the driver without X
+  # GTX 1050 is Pascal, dropped after 580; this option still selects the driver without X
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
     package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
@@ -52,9 +52,9 @@
     "widget.dmabuf.force-enabled" = true;
   };
 
-  # In-kernel rtw88 keeps dropping this card, even with deep LPS and ASPM disabled
   # With power saving on, the card stops answering ARP and drops off the LAN
   networking.networkmanager.wifi.powersave = false;
+  # In-kernel rtw88 keeps dropping this card, even with deep LPS and ASPM disabled
   boot.extraModulePackages = [ (config.boot.kernelPackages.callPackage ./rtl8821ce.nix { }) ];
   boot.blacklistedKernelModules = [
     "rtw88_8821ce"
@@ -62,8 +62,8 @@
     "rtw88_pci"
     "rtw88_core"
   ];
-  # The card's Bluetooth half sometimes fails to resume from USB autosuspend (error -71) and stays dead until a cold boot
-  # 8821ce ignores NM/cfg80211 powersave; its own LPS can leave the card associated but silent
+  # btusb: the card's Bluetooth fails to resume from autosuspend (error -71) until a cold boot
+  # 8821ce: ignores NM powersave; its own LPS can leave the card associated but silent
   boot.extraModprobeConfig = ''
     options btusb enable_autosuspend=n
     options 8821ce rtw_power_mgnt=0

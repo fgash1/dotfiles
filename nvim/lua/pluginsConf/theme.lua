@@ -1,17 +1,15 @@
--- theme config
 require("tokyonight").setup({
-	style = "night", -- `storm`, `moon`,`night` and `day`
-	light_style = "day", -- The theme is used when the background is set to light
+	style = "night",
+	light_style = "day",
 	transparent = not vim.g.neovide,
 	styles = {
 		comments = { italic = false },
 		keywords = { italic = false },
-		-- Background styles. Can be "dark", "transparent" or "normal"
-		sidebars = "transparent", -- style for sidebars
-		floats = "transparent", -- style for floating windows
+		sidebars = "transparent",
+		floats = "transparent",
 	},
-	sidebars = { "qf", "help" }, -- Set a darker background on sidebar-like windows. For example: `["qf", "vista_kind", "terminal", "packer"]`
-	day_brightness = 0.3, -- Adjusts the brightness of the colors of the **Day** style. Number between 0 and 1, from dull to vibrant colors
+	sidebars = { "qf", "help" },
+	day_brightness = 0.3,
 })
 
 local theme1 = "tokyonight"
@@ -33,4 +31,3 @@ local function chTheme()
 end
 
 _G.chTheme = chTheme
--- Invoke with :lua chTheme()

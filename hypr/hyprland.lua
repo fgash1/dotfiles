@@ -1,4 +1,3 @@
--- Flip transform to 3 if the portrait screen is upside down.
 hl.monitor({ output = "DP-1", mode = "1920x1080@320", position = "1080x0", scale = 1 })
 hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@75", position = "0x0", scale = 1, transform = 1 })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })

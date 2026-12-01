@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# PostToolUse(Edit|Write|apply_patch): format touched files with project tools.
-# Silent on success, never blocks.
+# PostToolUse(Edit|Write|apply_patch): never blocks, even when formatting fails
 
 input="$(cat)"
 
@@ -26,8 +25,7 @@ if [ -n "$file" ]; then
   exit 0
 fi
 
-# Codex apply_patch hooks usually provide the patch command, not a single file
-# path. Extract touched paths conservatively from patch headers.
+# apply_patch passes the patch, not a file path, so take paths from its headers
 echo "$input" \
   | jq -r '.tool_input.command // .tool_input.patch // ""' \
   | sed -n 's/^\*\*\* \(Add\|Update\) File: //p' \
