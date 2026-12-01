@@ -86,6 +86,8 @@
     swappy
     swaybg
     grim
+    cliphist
+    hyprpicker
     imv
     slurp
     wl-clipboard
