@@ -1,6 +1,5 @@
 set fish_greeting
 
-# Aliases
 alias cl clear
 alias op open
 alias md mkdir

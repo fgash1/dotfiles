@@ -49,7 +49,6 @@ require("lint.linters.checkstyle").args = {
 	"$FILENAME",
 }
 
--- Configure diagnostics display settings
 vim.diagnostic.config({
 	virtual_text = {
 		format = function(diagnostic)
@@ -63,9 +62,9 @@ vim.diagnostic.config({
 		end,
 	},
 	float = {
-		source = "always", -- Always show linter source (e.g., ESLint)
-		border = "rounded", -- Use rounded border for floating window
+		source = "always",
+		border = "rounded",
 	},
-	underline = true, -- Underline lines with errors/warnings
-	severity_sort = true, -- Sort diagnostics by severity (Errors > Warnings)
+	underline = true,
+	severity_sort = true,
 })

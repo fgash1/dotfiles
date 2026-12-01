@@ -23,7 +23,7 @@ in
     }) links
   );
 
-  # Claude Code saves via temp file + rename next to the first symlink hop, which fails inside /nix/store.
+  # Claude Code saves via temp file + rename next to the first symlink hop, which fails inside /nix/store
   home.activation.claudeSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     run mkdir -p $HOME/.claude
     run ln -sfn ${repo}/.claude/settings.json $HOME/.claude/settings.json
@@ -63,7 +63,7 @@ in
       name = "Arc-Dark";
       package = pkgs.arc-theme;
     };
-    # The system profile ships Papirus with an icon cache; a second uncached copy here made GTK apps scan it at startup
+    # No package: a second, uncached Papirus copy here slows every GTK app's startup
     iconTheme.name = "Papirus-Dark";
   };
 

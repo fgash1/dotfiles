@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse(Bash): block destructive commands regardless of stated intent.
-# Exit 2 blocks the tool call in Codex.
+# PreToolUse(Bash): exit 2 blocks the tool call in Codex
 
 cmd="$(jq -r '.tool_input.command // ""')"
 [ -z "$cmd" ] && exit 0
@@ -11,17 +10,8 @@ case "$cmd" in
   *"rm -rf /"*|*"rm -fr /"*|*"rm -rf ~"*|*"rm -rf /*"*) deny "destructive rm" ;;
 esac
 
-# --- git push force-push guard ---------------------------------------------
-# Default branch (main/master): every force variant is blocked, including
-# --force-with-lease. Any other (short-lived) branch: a bare --force/-f is
-# blocked, but --force-with-lease/--force-if-includes is allowed. The target
-# branch is resolved from the refspec, or from HEAD when none is given, so a
-# branch merely *named* like "fix/main-x" is not mistaken for the default and
-# "git push --force" while checked out on main is still caught.
-#
-# Strip heredoc bodies and quoted strings before scanning, so that
-# `git push --force` appearing as a string literal inside an echo, heredoc,
-# or script body does not trigger a false positive.
+# Force push: any variant blocked on main/master; elsewhere only --force-with-lease/--force-if-includes allowed
+# Heredoc bodies and quoted strings are stripped first so literal mentions don't false-positive
 _guard_awk=$(cat <<'AWKEOF'
 BEGIN { h=0; m="" }
 !h && /<</ {

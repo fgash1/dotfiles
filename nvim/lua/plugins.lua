@@ -13,7 +13,6 @@ local packer_bootstrap = ensure_packer()
 
 return require("packer").startup(function(use)
 	use("wbthomason/packer.nvim")
-	-- Plugins
 	use("nvim-tree/nvim-tree.lua")
 	use("nvim-tree/nvim-web-devicons")
 	use("nvim-lualine/lualine.nvim")
@@ -27,12 +26,10 @@ return require("packer").startup(function(use)
 		requires = { { "nvim-lua/plenary.nvim" } },
 	})
 
-	-- linters & formatters
 	use("mfussenegger/nvim-lint")
 	use("stevearc/conform.nvim")
 	use("dense-analysis/ale")
 
-	-- Completion
 	use("hrsh7th/nvim-cmp")
 	use("hrsh7th/cmp-nvim-lsp")
 	use("L3MON4D3/LuaSnip")
@@ -40,12 +37,10 @@ return require("packer").startup(function(use)
 	use("rafamadriz/friendly-snippets")
 	use("Exafunction/windsurf.nvim")
 
-	-- themes
 	use("Yazeed1s/minimal.nvim")
 	use("rebelot/kanagawa.nvim")
 	use("folke/tokyonight.nvim")
 
-	-- Lsps
 	use("williamboman/mason.nvim")
 	use("williamboman/mason-lspconfig.nvim")
 	use("WhoIsSethDaniel/mason-tool-installer.nvim")
@@ -53,7 +48,6 @@ return require("packer").startup(function(use)
 	use("nvimtools/none-ls.nvim")
 	use("nvimtools/none-ls-extras.nvim")
 
-    -- dap
     use("mfussenegger/nvim-dap")
     use("rcarriga/nvim-dap-ui")
     use("theHamsta/nvim-dap-virtual-text")

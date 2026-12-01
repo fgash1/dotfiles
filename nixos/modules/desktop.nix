@@ -2,7 +2,7 @@
 {
   programs.hyprland = {
     enable = true;
-    # matches the package default, so the build comes from cache.nixos.org instead of compiling
+    # Matches the package default, so Hyprland comes from the binary cache instead of compiling
     withUWSM = true;
   };
 

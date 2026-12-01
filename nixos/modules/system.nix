@@ -45,7 +45,6 @@
     Defaults timestamp_type=global
   '';
 
-  # Unlocked by the login password via PAM; gcr-ssh-agent keeps SSH key passphrases in it
   services.gnome.gnome-keyring.enable = true;
   environment.extraInit = ''
     if [ -z "$SSH_AUTH_SOCK" ] && [ -n "$XDG_RUNTIME_DIR" ]; then
@@ -53,7 +52,6 @@
     fi
   '';
 
-  # Lets prebuilt Linux binaries (e.g. the native claude installer) find a dynamic loader
   programs.nix-ld.enable = true;
 
   programs.fish.enable = true;

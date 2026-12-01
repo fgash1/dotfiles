@@ -1,6 +1,3 @@
-# Codex command rules for repository-wide safety policy.
-# Natural-language policy lives in AGENTS.md; this file only controls commands.
-
 prefix_rule(
     pattern = ["rm", "-rf", "/"],
     decision = "forbidden",
@@ -29,11 +26,7 @@ prefix_rule(
     match = ["git checkout -- ."],
 )
 
-# Branch-aware enforcement (allow --force-with-lease on short-lived branches,
-# block every force variant on main/master, resolve the real target branch,
-# avoid false positives like "fix/main-x") lives in .codex/hooks/bash-guard.sh.
-# prefix_rule only matches argv prefixes, so these are a coarse defense-in-depth
-# layer covering the most common argument orders only.
+# Coarse argv-prefix backstop; branch-aware force-push rules live in hooks/bash-guard.sh
 
 prefix_rule(
     pattern = ["git", "push", "--force"],

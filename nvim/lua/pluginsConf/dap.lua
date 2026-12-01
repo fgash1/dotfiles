@@ -57,9 +57,6 @@ if vim.fn.filereadable(js_debug_path) == 1 then
         },
     }
 end
--- use: node --inspect=9229 dist/server.js
--- dap -> continue, select running process in picker, set BP.
--- Now listening for debug connections.
 
 vim.keymap.set("n", "<space>b", dap.toggle_breakpoint)
 vim.keymap.set("n", "<space>gb", dap.run_to_cursor)
