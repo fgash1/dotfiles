@@ -1,5 +1,6 @@
 hl.monitor({ output = "DP-1", mode = "1920x1080@320", position = "1080x0", scale = 1 })
 hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@75", position = "0x0", scale = 1, transform = 1 })
+hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1.2 })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
@@ -16,6 +17,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaybg -m fill -i /data/Downloads/samurai-s-reverie-under-the-lunar-glow-lf-3840x2160.jpg")
     hl.exec_cmd("nm-applet")
     hl.exec_cmd("waybar")
+    hl.exec_cmd("wl-paste --watch cliphist store")
 end)
 
 hl.config({
@@ -114,6 +116,9 @@ hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
 
 hl.bind(mod .. " + P", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
 hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("grim - | wl-copy"))
+hl.bind(mod .. " + CTRL + C", hl.dsp.exec_cmd("hyprpicker -a"))
+hl.bind(mod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy"))
+hl.bind("CTRL + SHIFT + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 
 for key, dir in pairs({ H = "left", J = "down", K = "up", L = "right" }) do
     hl.bind(mod .. " + " .. key, hl.dsp.focus({ direction = dir }))
@@ -143,3 +148,5 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pamixer -t"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 10%+"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%-"), { locked = true, repeating = true })

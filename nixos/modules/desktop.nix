@@ -5,6 +5,7 @@
     # Matches the package default, so Hyprland comes from the binary cache instead of compiling
     withUWSM = true;
   };
+  programs.hyprlock.enable = true;
 
   security.rtkit.enable = true;
   services.pipewire = {
