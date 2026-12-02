@@ -36,3 +36,4 @@ ssh/config                 ~/.ssh/config
 
 bin/bt                     ~/.local/bin/bt
 bin/reg2bluez              ~/.local/bin/reg2bluez
+bin/wallpaper              ~/.local/bin/wallpaper

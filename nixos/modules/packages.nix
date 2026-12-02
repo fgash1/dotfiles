@@ -84,7 +84,7 @@
     pulseaudio
     rofi
     swappy
-    swaybg
+    awww
     swaynotificationcenter
     libnotify
     grim
