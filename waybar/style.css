@@ -8,6 +8,7 @@
 @define-color green #9ece6a;
 @define-color orange #ff9e64;
 @define-color red #f7768e;
+@define-color yellow #e0af68;
 
 * {
     font-family: "JetBrainsMono Nerd Font";
@@ -41,7 +42,8 @@ tooltip label {
 #pulseaudio,
 #cpu,
 #memory,
-#battery {
+#battery,
+#custom-notification {
     background: @bg;
     margin: 0 3px;
     padding: 0 14px;
@@ -145,8 +147,13 @@ window#waybar.empty #window {
     color: @red;
 }
 
-#battery {
+#custom-notification {
     margin-right: 0;
+    color: @yellow;
+}
+
+#custom-notification:hover {
+    background: @surface;
 }
 
 #pulseaudio:hover, #cpu:hover, #memory:hover {

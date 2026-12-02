@@ -85,6 +85,8 @@
     rofi
     swappy
     swaybg
+    swaynotificationcenter
+    libnotify
     grim
     cliphist
     hyprpicker
