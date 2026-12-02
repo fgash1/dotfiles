@@ -15,6 +15,7 @@ local menu = 'rofi -show drun -display-drun ""'
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("swaybg -m fill -i /data/Downloads/samurai-s-reverie-under-the-lunar-glow-lf-3840x2160.jpg")
+    hl.exec_cmd("swaync")
     hl.exec_cmd("nm-applet")
     hl.exec_cmd("waybar")
     hl.exec_cmd("wl-paste --watch cliphist store")
@@ -118,6 +119,7 @@ hl.bind(mod .. " + P", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
 hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("grim - | wl-copy"))
 hl.bind(mod .. " + CTRL + C", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(mod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy"))
+hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind("CTRL + SHIFT + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 
 for key, dir in pairs({ H = "left", J = "down", K = "up", L = "right" }) do
