@@ -26,7 +26,7 @@ else
 fi
 
 if $edit; then
-    swappy -f "$file" -o "$file"
+    exec swappy -f "$file" -o "$file"
 fi
 
 wl-copy --type image/png < "$file"
