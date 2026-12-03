@@ -9,6 +9,8 @@ fish                       ~/.config/fish
 aichat                     ~/.config/aichat
 nvim                       ~/.config/nvim
 rofi                       ~/.config/rofi
+swaync                     ~/.config/swaync
+matugen                    ~/.config/matugen
 ueberzugpp                 ~/.config/ueberzugpp
 kanata                     ~/.config/kanata
 

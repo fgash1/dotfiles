@@ -84,6 +84,7 @@
     rofi
     swappy
     awww
+    matugen
     swaynotificationcenter
     libnotify
     grim

@@ -7,6 +7,11 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("XCURSOR_THEME", "Adwaita")
 hl.env("XCURSOR_SIZE", "24")
 
+local ok, colors = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/colors.lua")
+if not ok then
+    colors = { active_border = "rgb(c0c0c0)", inactive_border = "rgba(40404099)" }
+end
+
 local mod = "SUPER"
 local terminal = "alacritty"
 local fileManager = "alacritty -e ranger"
@@ -15,10 +20,9 @@ local menu = "rofi -show drun"
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
     hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("wallpaper")
     hl.exec_cmd("swaync")
     hl.exec_cmd("nm-applet")
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("wallpaper; waybar")
     hl.exec_cmd("wl-paste --watch cliphist store")
 end)
 
@@ -44,8 +48,8 @@ hl.config({
         gaps_out = 8,
         border_size = 2,
         col = {
-            active_border = { colors = { "rgba(7aa2f7ff)", "rgba(bb9af7ff)" }, angle = 45 },
-            inactive_border = "rgba(1a1b26aa)",
+            active_border = colors.active_border,
+            inactive_border = colors.inactive_border,
         },
         layout = "dwindle",
         allow_tearing = false,
@@ -117,6 +121,13 @@ hl.layer_rule({
     blur = true,
     ignore_alpha = 0.3,
     animation = "popin 90%",
+})
+
+hl.layer_rule({
+    name = "swaync-glass",
+    match = { namespace = "^swaync-(control-center|notification-window)$" },
+    blur = true,
+    ignore_alpha = 0.3,
 })
 
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
