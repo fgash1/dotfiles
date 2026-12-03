@@ -23,4 +23,6 @@ if [ "${#images[@]}" -gt 1 ] && [ -n "$current" ]; then
     images=("${images[@]}")
 fi
 
-awww img "${images[RANDOM % ${#images[@]}]}" -t random --transition-fps 320
+img=${images[RANDOM % ${#images[@]}]}
+awww img "$img" -t random --transition-fps 320
+matugen image "$img" --mode dark --prefer saturation --quiet

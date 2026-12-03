@@ -6,3 +6,8 @@ fish/conf.d
 .claude/settings.local.json
 .claude/skills/synced/
 result
+hypr/colors.lua
+hypr/colors.conf
+waybar/colors.css
+rofi/colors.rasi
+swaync/colors.css
