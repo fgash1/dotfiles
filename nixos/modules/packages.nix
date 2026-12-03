@@ -75,7 +75,6 @@
     alacritty
     neovide
     arc-theme
-    kitty
     networkmanagerapplet
     numix-icon-theme
     pamixer
