@@ -9,6 +9,7 @@ fish                       ~/.config/fish
 aichat                     ~/.config/aichat
 nvim                       ~/.config/nvim
 rofi                       ~/.config/rofi
+ueberzugpp                 ~/.config/ueberzugpp
 kanata                     ~/.config/kanata
 
 code-flags.conf            ~/.config/code-flags.conf
