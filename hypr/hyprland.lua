@@ -10,7 +10,7 @@ hl.env("XCURSOR_SIZE", "24")
 local mod = "SUPER"
 local terminal = "alacritty"
 local fileManager = "alacritty -e ranger"
-local menu = 'rofi -show drun -display-drun ""'
+local menu = "rofi -show drun"
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
@@ -104,6 +104,14 @@ hl.layer_rule({
     blur = true,
     ignore_alpha = 0.3,
     animation = "slide top",
+})
+
+hl.layer_rule({
+    name = "rofi-glass",
+    match = { namespace = "^rofi$" },
+    blur = true,
+    ignore_alpha = 0.3,
+    animation = "popin 90%",
 })
 
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))

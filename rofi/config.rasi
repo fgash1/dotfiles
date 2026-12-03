@@ -1,62 +1,102 @@
 configuration {
     font: "JetBrainsMono Nerd Font 12";
     dpi: 0;
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    display-drun: "󰍉";
+    drun-display-format: "{name}";
 }
 
 * {
-	background-color: #1B1B1B;
+    bg: rgba(26, 27, 38, 72%);
+    surface: rgba(65, 72, 104, 45%);
+    fg: #c0caf5;
+    muted: #565f89;
+    blue: #7aa2f7;
+    purple: #bb9af7;
+    cyan: #7dcfff;
+    dark: #1a1b26;
+
+    background-color: transparent;
+    text-color: @fg;
 }
 
 window {
-	background-color: #1B1B1B;
- 	padding: 1ch;
-	width: 35%;
-	height: 10%;
-  border: 1px solid;
-  border-color: white;
-  border-radius: 10px;
+    width: 600px;
+    padding: 14px;
+    background-color: @bg;
+    border: 1px solid;
+    border-color: rgba(122, 162, 247, 30%);
+    border-radius: 14px;
+}
+
+mainbox {
+    spacing: 12px;
+    children: [ inputbar, message, listview ];
+}
+
+inputbar {
+    padding: 10px 14px;
+    spacing: 12px;
+    background-color: @surface;
+    border-radius: 10px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @cyan;
+}
+
+entry {
+    placeholder: "Search";
+    placeholder-color: @muted;
+    cursor: text;
+}
+
+message {
+    padding: 8px 14px;
+    background-color: @surface;
+    border-radius: 10px;
+}
+
+listview {
+    lines: 8;
+    spacing: 4px;
+    dynamic: true;
+    fixed-height: false;
+    scrollbar: false;
+}
+
+element {
+    padding: 8px 12px;
+    spacing: 12px;
+    border-radius: 10px;
+    children: [ element-icon, element-text ];
+}
+
+element-icon {
+    size: 1.2em;
+    vertical-align: 0.5;
 }
 
 element-text {
     vertical-align: 0.5;
+    text-color: inherit;
 }
 
-element-icon {
-    size: 1em;
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @fg;
 }
 
-textbox-prompt-colon {
-	str: "";
+element normal.active,
+element alternate.active {
+    text-color: @purple;
 }
 
-listview {
-  border: 0;	
-  scrollbar: false;
-}
-
-element {
-  	orientation: horizontal;
-  	children: [ element-icon, element-text ];
-  	spacing: 5px;
-}
-
-element.normal.normal {
-	background-color: rgba(0, 0, 0, 0);
-    color: white;
-}
-
-element.selected.normal {
-  border-radius: 5px;
-  background-color: rgba(96, 96, 96, 0.5);
-  color: white;
-}
-
-element.alternate.normal {
-  background-color: rgba(0, 0, 0, 0);
-  color: white;
-}
-
-entry {
-placeholder: "";
-color: white;
+element selected.normal,
+element selected.active {
+    background-image: linear-gradient(to right, #7aa2f7, #bb9af7);
+    text-color: @dark;
 }
