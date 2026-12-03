@@ -1,0 +1,103 @@
+@import url("colors.css");
+
+:root {
+  --border-radius: 14px;
+  --notification-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+}
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+}
+
+.control-center {
+  border: var(--border);
+  padding: 4px 0;
+}
+
+.notification-row .notification-background .notification {
+  box-shadow: var(--notification-shadow);
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: var(--error);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  font-weight: bold;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: var(--text-color-disabled);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  color: var(--text-color-disabled);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar progress {
+  background: var(--primary);
+}
+
+.notification-row .notification-background .notification .notification-action > button {
+  border-radius: 10px;
+  color: var(--text-color);
+}
+
+.notification-row .notification-background .notification .notification-action > button:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.widget-title > label {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.widget-title > button {
+  padding: 4px 12px;
+  border: none;
+  box-shadow: none;
+  background: var(--noti-close-bg);
+  color: var(--text-color);
+  border-radius: 10px;
+}
+
+.widget-title > button:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.widget-dnd label {
+  font-size: 1rem;
+}
+
+.widget-dnd switch {
+  background: var(--noti-close-bg);
+  border: none;
+}
+
+.widget-dnd switch:checked {
+  background: var(--primary);
+}
+
+.widget-dnd switch slider {
+  background: var(--text-color);
+}
+
+.widget-dnd switch:checked slider {
+  background: var(--on-primary);
+}
+
+.widget-mpris .widget-mpris-player {
+  border-radius: var(--border-radius);
+}
+
+.notification-row:focus {
+  background: transparent;
+}
+
+.notification-row:focus .notification-background .notification {
+  border-color: var(--primary);
+}
