@@ -3,8 +3,10 @@ set -euo pipefail
 
 dir=${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}
 
-for _ in $(seq 50); do
-    awww query >/dev/null 2>&1 && break
+# awww-daemon picks up monitors one at a time; an img sent earlier misses the late ones
+monitors=$(hyprctl monitors -j | jq length)
+for _ in $(seq 100); do
+    [ "$(awww query 2>/dev/null | grep -c 'currently displaying')" -ge "$monitors" ] && break
     sleep 0.1
 done
 
