@@ -1,14 +1,4 @@
-@define-color bg rgba(26, 27, 38, 0.72);
-@define-color surface rgba(65, 72, 104, 0.45);
-@define-color fg #c0caf5;
-@define-color muted #565f89;
-@define-color blue #7aa2f7;
-@define-color purple #bb9af7;
-@define-color cyan #7dcfff;
-@define-color green #9ece6a;
-@define-color orange #ff9e64;
-@define-color red #f7768e;
-@define-color yellow #e0af68;
+@import "colors.css";
 
 * {
     font-family: "JetBrainsMono Nerd Font";
@@ -21,57 +11,59 @@
 
 window#waybar {
     background: transparent;
-    color: @fg;
+    color: @text;
 }
 
 tooltip {
-    background: rgba(26, 27, 38, 0.95);
-    border: 1px solid @purple;
+    background: alpha(@surface, 0.95);
+    border: 1px solid alpha(@outline, 0.8);
     border-radius: 12px;
 }
 
 tooltip label {
-    color: @fg;
+    color: @text;
 }
 
-#custom-logo,
-#workspaces,
+#start,
 #window,
 #clock,
 #tray,
-#pulseaudio,
-#cpu,
-#memory,
-#battery,
+#status,
 #custom-notification {
-    background: @bg;
+    background: alpha(@surface, 0.72);
     margin: 0 3px;
-    padding: 0 14px;
     border-radius: 14px;
-    border: 1px solid rgba(122, 162, 247, 0.18);
+    border: 1px solid alpha(@outline, 0.6);
     transition: all 0.3s cubic-bezier(0.05, 0.9, 0.1, 1);
 }
 
-#custom-logo {
+#start {
     margin-left: 0;
-    padding: 0 16px 0 13px;
+}
+
+#custom-notification {
+    margin-right: 0;
+}
+
+#custom-logo {
+    padding: 0 10px 0 13px;
     font-size: 17px;
-    color: @cyan;
+    color: @text;
+    transition: color 0.3s cubic-bezier(0.05, 0.9, 0.1, 1);
 }
 
 #custom-logo:hover {
-    color: @purple;
-    background: @surface;
+    color: @primary;
 }
 
 #workspaces {
-    padding: 0 4px;
+    padding: 0 4px 0 0;
 }
 
 #workspaces button {
     padding: 0 9px;
     margin: 5px 2px;
-    color: @muted;
+    color: @subtext;
     background: transparent;
     border-radius: 10px;
     box-shadow: none;
@@ -80,19 +72,25 @@ tooltip label {
 }
 
 #workspaces button:hover {
-    color: @fg;
-    background: @surface;
+    color: @text;
+    background: alpha(@surface_high, 0.7);
 }
 
 #workspaces button.active {
-    color: #1a1b26;
+    color: @on_primary;
     padding: 0 18px;
-    background: linear-gradient(90deg, @blue, @purple);
+    background: @primary;
 }
 
 #workspaces button.urgent {
-    color: #1a1b26;
-    background: @red;
+    color: @surface;
+    background: @error;
+}
+
+#window {
+    padding: 0 14px;
+    color: @subtext;
+    font-weight: normal;
 }
 
 window#waybar.empty #window {
@@ -100,62 +98,64 @@ window#waybar.empty #window {
     border-color: transparent;
 }
 
-#window {
-    color: @fg;
-    font-weight: normal;
-}
-
 #clock {
-    color: @fg;
     padding: 0 18px;
-    border-color: rgba(187, 154, 247, 0.35);
-}
-
-#clock:hover {
-    background: @surface;
 }
 
 #tray {
     padding: 0 10px;
 }
 
-#pulseaudio {
-    color: @purple;
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+#status {
+    padding: 0 4px;
+}
+
+#pulseaudio,
+#cpu,
+#memory,
+#battery {
+    padding: 0 10px;
+    color: @text;
 }
 
 #pulseaudio.muted {
-    color: @muted;
+    color: @subtext;
 }
 
-#cpu {
-    color: @blue;
+#cpu.warning,
+#memory.warning,
+#battery.warning:not(.charging) {
+    color: @primary;
 }
 
-#memory {
-    color: @cyan;
-}
-
-#battery {
-    color: @green;
-}
-
-#cpu.warning, #memory.warning, #battery.warning {
-    color: @orange;
-}
-
-#cpu.critical, #memory.critical, #battery.critical:not(.charging) {
-    color: @red;
+#cpu.critical,
+#memory.critical,
+#battery.critical:not(.charging) {
+    color: @error;
 }
 
 #custom-notification {
-    margin-right: 0;
-    color: @yellow;
+    padding: 0 14px;
+    color: @text;
 }
 
+#custom-notification.notification,
+#custom-notification.inhibited-notification {
+    color: @primary;
+}
+
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification,
+#custom-notification.dnd-inhibited-none,
+#custom-notification.dnd-inhibited-notification {
+    color: @subtext;
+}
+
+#clock:hover,
 #custom-notification:hover {
-    background: @surface;
-}
-
-#pulseaudio:hover, #cpu:hover, #memory:hover {
-    background: @surface;
+    background: alpha(@surface_high, 0.72);
 }

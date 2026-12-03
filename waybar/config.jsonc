@@ -7,9 +7,19 @@
     "margin-right": 8,
     "spacing": 0,
 
-    "modules-left": ["custom/logo", "hyprland/workspaces", "hyprland/window"],
+    "modules-left": ["group/start", "hyprland/window"],
     "modules-center": ["clock"],
-    "modules-right": ["tray", "pulseaudio", "cpu", "memory", "battery", "custom/notification"],
+    "modules-right": ["tray", "group/status", "custom/notification"],
+
+    "group/start": {
+        "orientation": "inherit",
+        "modules": ["custom/logo", "hyprland/workspaces"]
+    },
+
+    "group/status": {
+        "orientation": "inherit",
+        "modules": ["pulseaudio", "cpu", "memory", "battery"]
+    },
 
     "custom/logo": {
         "format": "",
@@ -37,9 +47,9 @@
         "calendar": {
             "mode": "month",
             "format": {
-                "months": "<span color='#bb9af7'><b>{}</b></span>",
-                "weekdays": "<span color='#7dcfff'>{}</span>",
-                "today": "<span color='#ff9e64'><b><u>{}</u></b></span>"
+                "months": "<b>{}</b>",
+                "weekdays": "<span alpha='60%'>{}</span>",
+                "today": "<b><u>{}</u></b>"
             }
         }
     },
@@ -74,13 +84,13 @@
         "format": "{icon}",
         "format-icons": {
             "none": "\uf0f3",
-            "notification": "\uf0f3<span foreground='#f7768e'><sup>\uf111</sup></span>",
+            "notification": "\uf0f3<sup>\uf111</sup>",
             "dnd-none": "\uf1f6",
-            "dnd-notification": "\uf1f6<span foreground='#f7768e'><sup>\uf111</sup></span>",
+            "dnd-notification": "\uf1f6<sup>\uf111</sup>",
             "inhibited-none": "\uf0f3",
-            "inhibited-notification": "\uf0f3<span foreground='#f7768e'><sup>\uf111</sup></span>",
+            "inhibited-notification": "\uf0f3<sup>\uf111</sup>",
             "dnd-inhibited-none": "\uf1f6",
-            "dnd-inhibited-notification": "\uf1f6<span foreground='#f7768e'><sup>\uf111</sup></span>"
+            "dnd-inhibited-notification": "\uf1f6<sup>\uf111</sup>"
         },
         "return-type": "json",
         "exec": "swaync-client -swb",
