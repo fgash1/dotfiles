@@ -14,7 +14,7 @@
     "custom/logo": {
         "format": "",
         "tooltip": false,
-        "on-click": "rofi -show drun -display-drun \"\""
+        "on-click": "rofi -show drun"
     },
 
     "hyprland/workspaces": {
