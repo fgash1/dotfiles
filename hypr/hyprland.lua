@@ -114,7 +114,7 @@ hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mod .. " + SHIFT + space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + N", hl.dsp.layout("togglesplit"))
 hl.bind("CTRL + S", hl.dsp.window.pin())
-hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
+hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd([[test "$(printf 'No\nYes' | rofi -dmenu -i -p 'Exit Hyprland?')" = Yes && hyprctl dispatch 'hl.dsp.exit()']]))
 
 hl.bind(mod .. " + P", hl.dsp.exec_cmd("screenshot region"))
 hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("screenshot window"))
