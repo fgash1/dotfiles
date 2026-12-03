@@ -7,26 +7,19 @@ configuration {
     drun-display-format: "{name}";
 }
 
-* {
-    bg: rgba(26, 27, 38, 72%);
-    surface: rgba(65, 72, 104, 45%);
-    fg: #c0caf5;
-    muted: #565f89;
-    blue: #7aa2f7;
-    purple: #bb9af7;
-    cyan: #7dcfff;
-    dark: #1a1b26;
+@import "colors.rasi"
 
+* {
     background-color: transparent;
-    text-color: @fg;
+    text-color: @text;
 }
 
 window {
     width: 600px;
     padding: 14px;
-    background-color: @bg;
+    background-color: @surface;
     border: 1px solid;
-    border-color: rgba(122, 162, 247, 30%);
+    border-color: @outline;
     border-radius: 14px;
 }
 
@@ -38,24 +31,24 @@ mainbox {
 inputbar {
     padding: 10px 14px;
     spacing: 12px;
-    background-color: @surface;
+    background-color: @surface-high;
     border-radius: 10px;
     children: [ prompt, entry ];
 }
 
 prompt {
-    text-color: @cyan;
+    text-color: @primary;
 }
 
 entry {
     placeholder: "Search";
-    placeholder-color: @muted;
+    placeholder-color: @subtext;
     cursor: text;
 }
 
 message {
     padding: 8px 14px;
-    background-color: @surface;
+    background-color: @surface-high;
     border-radius: 10px;
 }
 
@@ -87,16 +80,16 @@ element-text {
 element normal.normal,
 element alternate.normal {
     background-color: transparent;
-    text-color: @fg;
+    text-color: @text;
 }
 
 element normal.active,
 element alternate.active {
-    text-color: @purple;
+    text-color: @primary;
 }
 
 element selected.normal,
 element selected.active {
-    background-image: linear-gradient(to right, #7aa2f7, #bb9af7);
-    text-color: @dark;
+    background-color: @primary;
+    text-color: @on-primary;
 }
