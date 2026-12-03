@@ -131,7 +131,6 @@ hl.bind("Print", hl.dsp.exec_cmd("screenshot all"))
 hl.bind(mod .. " + ALT + P", hl.dsp.exec_cmd("screenshot region --edit"))
 hl.bind(mod .. " + CTRL + C", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(mod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy"))
-hl.bind(mod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind("CTRL + SHIFT + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 
 for key, dir in pairs({ H = "left", J = "down", K = "up", L = "right" }) do
