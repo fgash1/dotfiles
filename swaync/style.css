@@ -2,7 +2,8 @@
 
 :root {
   --border-radius: 14px;
-  --notification-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --notification-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --notification-icon-size: 44px;
   --font-size-body: 13px;
   --font-size-summary: 14px;
 }
@@ -11,9 +12,22 @@
   font-family: "JetBrainsMono Nerd Font";
 }
 
-.control-center {
-  border: var(--border);
-  padding: 4px 0;
+.close-button {
+  margin-top: 10px;
+  margin-right: 10px;
+}
+
+.notification-row:focus,
+.notification-group:focus {
+  background: transparent;
+}
+
+.notification-row:focus .notification-background .notification {
+  border-color: var(--primary);
+}
+
+.notification-row .notification-background {
+  padding: 5px 10px;
 }
 
 .notification-row .notification-background .notification {
@@ -24,25 +38,50 @@
   border-color: var(--error);
 }
 
+.notification-row .notification-background .notification .notification-default-action .notification-content {
+  padding: 4px 14px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  margin-right: 12px;
+  border-radius: 10px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box {
+  margin-right: 22px;
+}
+
 .notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
   font-weight: bold;
 }
 
 .notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  margin-right: 0;
+  font-weight: normal;
   color: var(--text-color-disabled);
 }
 
 .notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  margin-top: 3px;
   color: var(--text-color-disabled);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar {
+  margin-top: 8px;
 }
 
 .notification-row .notification-background .notification .notification-default-action .notification-content progressbar progress {
   background: var(--primary);
 }
 
+.notification-row .notification-background .notification .notification-alt-actions {
+  padding: 0 10px 10px;
+}
+
 .notification-row .notification-background .notification .notification-action > button {
   border-radius: 10px;
   color: var(--text-color);
+  background: var(--noti-close-bg);
 }
 
 .notification-row .notification-background .notification .notification-action > button:hover {
@@ -50,13 +89,36 @@
   color: var(--on-primary);
 }
 
+.notification-group .notification-group-headers .notification-group-header {
+  color: var(--text-color-disabled);
+}
+
+.control-center {
+  border: var(--border);
+  padding: 10px 6px;
+}
+
+.control-center .control-center-list-placeholder {
+  opacity: 0.4;
+  font-size: 1.05rem;
+}
+
+.widget {
+  margin: 4px 10px;
+}
+
+.widget-title {
+  margin: 6px 10px 2px;
+  padding: 4px 6px;
+}
+
 .widget-title > label {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: bold;
 }
 
 .widget-title > button {
-  padding: 4px 12px;
+  padding: 4px 14px;
   border: none;
   box-shadow: none;
   background: var(--noti-close-bg);
@@ -69,6 +131,13 @@
   color: var(--on-primary);
 }
 
+.widget-dnd {
+  padding: 10px 14px;
+  background: rgba(var(--noti-bg), var(--noti-bg-alpha));
+  border: var(--border);
+  border-radius: 12px;
+}
+
 .widget-dnd label {
   font-size: 1rem;
 }
@@ -76,6 +145,7 @@
 .widget-dnd switch {
   background: var(--noti-close-bg);
   border: none;
+  border-radius: 999px;
 }
 
 .widget-dnd switch:checked {
@@ -84,20 +154,23 @@
 
 .widget-dnd switch slider {
   background: var(--text-color);
+  border-radius: 999px;
 }
 
 .widget-dnd switch:checked slider {
   background: var(--on-primary);
 }
 
+.widget-mpris {
+  padding: 0;
+}
+
 .widget-mpris .widget-mpris-player {
-  border-radius: var(--border-radius);
+  margin: 0;
+  border: var(--border);
+  border-radius: 12px;
 }
 
-.notification-row:focus {
-  background: transparent;
-}
-
-.notification-row:focus .notification-background .notification {
-  border-color: var(--primary);
+.widget-mpris .widget-mpris-player .mpris-overlay {
+  padding: 14px;
 }
