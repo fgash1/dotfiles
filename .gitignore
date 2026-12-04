@@ -5,6 +5,7 @@ fish/conf.d
 *.bak
 .claude/settings.local.json
 .claude/skills/synced/
+.claude/skills/.trash/
 result
 hypr/colors.lua
 hypr/colors.conf
