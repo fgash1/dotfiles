@@ -24,10 +24,9 @@ tooltip label {
     color: @text;
 }
 
-#start,
-#window,
+#workspaces,
 #clock,
-#tray,
+#privacy,
 #status,
 #custom-notification {
     background: alpha(@surface, 0.72);
@@ -37,27 +36,13 @@ tooltip label {
     transition: all 0.3s cubic-bezier(0.05, 0.9, 0.1, 1);
 }
 
-#start {
+#workspaces {
     margin-left: 0;
+    padding: 0 3px;
 }
 
 #custom-notification {
     margin-right: 0;
-}
-
-#custom-logo {
-    padding: 0 10px 0 13px;
-    font-size: 17px;
-    color: @text;
-    transition: color 0.3s cubic-bezier(0.05, 0.9, 0.1, 1);
-}
-
-#custom-logo:hover {
-    color: @primary;
-}
-
-#workspaces {
-    padding: 0 4px 0 0;
 }
 
 #workspaces button {
@@ -87,39 +72,35 @@ tooltip label {
     background: @error;
 }
 
-#window {
-    padding: 0 14px;
-    color: @subtext;
-    font-weight: normal;
-}
-
-window#waybar.empty #window {
-    background: transparent;
-    border-color: transparent;
-}
-
 #clock {
     padding: 0 18px;
 }
 
-#tray {
-    padding: 0 10px;
-}
-
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
+#privacy {
+    padding: 0 12px;
+    color: @error;
+    border-color: alpha(@error, 0.5);
 }
 
 #status {
     padding: 0 4px;
 }
 
+#idle_inhibitor,
 #pulseaudio,
 #cpu,
 #memory,
 #battery {
     padding: 0 10px;
     color: @text;
+}
+
+#idle_inhibitor.deactivated {
+    color: @subtext;
+}
+
+#idle_inhibitor.activated {
+    color: @primary;
 }
 
 #pulseaudio.muted {

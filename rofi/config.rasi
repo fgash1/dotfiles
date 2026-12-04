@@ -58,6 +58,7 @@ listview {
     dynamic: true;
     fixed-height: false;
     scrollbar: false;
+    border: 0;
 }
 
 element {

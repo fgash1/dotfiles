@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+pkill -x rofi && exit 0
+
+today=$(date +%-d)
+cal=$(cal | sed '/^\s*$/d' | awk -v d="$today" '
+    NR == 1 { printf "<b>%s</b>\n", $0; next }
+    NR == 2 { printf "<span alpha=\"55%%\">%s</span>\n", $0; next }
+    { line = " " $0 " "; sub(" " d " ", " <b><u>" d "</u></b> ", line); print substr(line, 2, length(line) - 2) }
+')
+
+rofi -markup -e "$cal" -theme-str '
+    window { location: north; anchor: north; y-offset: 8px; width: 268px; padding: 18px 20px; }
+    error-message { padding: 0; background-color: transparent; }
+    textbox { font: "JetBrainsMono Nerd Font 14"; horizontal-align: 0.5; text-color: @text; }
+'
