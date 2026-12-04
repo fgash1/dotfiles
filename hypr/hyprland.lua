@@ -129,6 +129,12 @@ hl.layer_rule({
     ignore_alpha = 0.3,
 })
 
+hl.layer_rule({
+    name = "swaync-panel-slide",
+    match = { namespace = "^swaync-control-center$" },
+    animation = "slide right",
+})
+
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind("ALT + SHIFT + E", hl.dsp.exec_cmd(fileManager))
