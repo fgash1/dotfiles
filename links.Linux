@@ -41,3 +41,5 @@ bin/bt                     ~/.local/bin/bt
 bin/reg2bluez              ~/.local/bin/reg2bluez
 bin/screenshot             ~/.local/bin/screenshot
 bin/wallpaper              ~/.local/bin/wallpaper
+bin/calendar               ~/.local/bin/calendar
+bin/audio-output           ~/.local/bin/audio-output

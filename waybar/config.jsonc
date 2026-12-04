@@ -7,56 +7,44 @@
     "margin-right": 8,
     "spacing": 0,
 
-    "modules-left": ["group/start", "hyprland/window"],
+    "modules-left": ["hyprland/workspaces"],
     "modules-center": ["clock"],
-    "modules-right": ["tray", "group/status", "custom/notification"],
-
-    "group/start": {
-        "orientation": "inherit",
-        "modules": ["custom/logo", "hyprland/workspaces"]
-    },
+    "modules-right": ["privacy", "group/status", "custom/notification"],
 
     "group/status": {
         "orientation": "inherit",
-        "modules": ["pulseaudio", "cpu", "memory", "battery"]
-    },
-
-    "custom/logo": {
-        "format": "",
-        "tooltip": false,
-        "on-click": "rofi -show drun"
+        "modules": ["idle_inhibitor", "pulseaudio", "cpu", "memory", "battery"]
     },
 
     "hyprland/workspaces": {
         "format": "{name}",
+        "cursor": true,
         "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"m+1\" })'",
         "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"m-1\" })'"
     },
 
-    "hyprland/window": {
-        "format": "{title}",
-        "max-length": 48,
-        "separate-outputs": true
-    },
-
     "clock": {
         "interval": 1,
-        "format": "  {:%H:%M}",
-        "format-alt": "  {:%a %d %b  %H:%M:%S}",
-        "tooltip-format": "<tt>{calendar}</tt>",
-        "calendar": {
-            "mode": "month",
-            "format": {
-                "months": "<b>{}</b>",
-                "weekdays": "<span alpha='60%'>{}</span>",
-                "today": "<b><u>{}</u></b>"
-            }
-        }
+        "format": "\uf017  {:%a %d %b  %H:%M:%S}",
+        "tooltip": false,
+        "on-click": "calendar"
     },
 
-    "tray": {
-        "icon-size": 15,
-        "spacing": 8
+    "privacy": {
+        "icon-size": 14,
+        "icon-spacing": 10,
+        "transition-duration": 250,
+        "modules": [
+            { "type": "screenshare", "tooltip": true },
+            { "type": "audio-in", "tooltip": true }
+        ]
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "\uf0f4", "deactivated": "\uf0f4" },
+        "tooltip-format-activated": "Staying awake",
+        "tooltip-format-deactivated": "Idle lock enabled"
     },
 
     "pulseaudio": {
@@ -64,6 +52,8 @@
         "format-muted": "  mute",
         "format-icons": ["", "", ""],
         "on-click": "pamixer -t",
+        "on-click-right": "audio-output",
+        "tooltip-format": "{desc}",
         "scroll-step": 5
     },
 
