@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
@@ -6,6 +11,13 @@
   ];
 
   networking.hostName = "desktop";
+
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
+  };
+  environment.systemPackages = [ pkgs.sbctl ];
 
   fileSystems."/data" = {
     device = "/dev/disk/by-uuid/56163e61-ee52-49bf-b592-97ed3a564ae4";
