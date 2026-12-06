@@ -17,7 +17,10 @@
     enable = true;
     pkiBundle = "/var/lib/sbctl";
   };
-  environment.systemPackages = [ pkgs.sbctl ];
+  environment.systemPackages = [
+    pkgs.sbctl
+    pkgs.efibootmgr
+  ];
 
   fileSystems."/data" = {
     device = "/dev/disk/by-uuid/56163e61-ee52-49bf-b592-97ed3a564ae4";
