@@ -67,6 +67,8 @@ in
     iconTheme.name = "Papirus-Dark";
   };
 
+  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+
   systemd.user.services.kanata = {
     Unit.Description = "Kanata keyboard remapper";
     Service = {
