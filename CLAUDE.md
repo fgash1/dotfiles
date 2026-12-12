@@ -64,5 +64,6 @@ There are no per-OS branches. Shared configs carry small OS checks instead; pref
 ## Conventions worth knowing
 
 - `.gitignore` excludes `nvim/plugin/packer_compiled.lua`, `fish/fish_variables`, `fish/conf.d`, `.DS_Store`, `*.bak`, `.claude/settings.local.json` and `.claude/skills/synced/`. Don't try to commit generated/local state in those paths.
+- Don't write comments in code or config here; explanations belong in the commit message.
 - On NixOS, packages go in `nixos/modules/packages.nix` (shared) or the host's `default.nix` (machine-specific).
 - `checkstyle.xml` and `.prettierrc` are personal style configs used by editors/projects, unrelated to this repo's own tooling.

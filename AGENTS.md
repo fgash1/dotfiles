@@ -39,6 +39,8 @@ format allows it, matching `.prettierrc`. Lua modules under `nvim/lua/` use
 lowercase file names and focused plugin config files, for example
 `nvim/lua/pluginsConf/telescope.lua`. Shell scripts should use `bash`, quote
 variables, and prefer small helper functions like `lns()` in `install.sh`.
+Don't write comments in code or config here; explanations belong in the commit
+message.
 
 ## Testing Guidelines
 
@@ -69,5 +71,4 @@ visual changes such as `hypr`, `waybar`, `rofi`, or terminal theme updates.
 ## Security & Configuration Tips
 
 Do not commit machine-specific secrets, tokens, SSH keys, `.env` files, or cloud
-credentials. Prefer placeholders and document required local setup in `README.md`
-or the relevant config file comments.
+credentials. Prefer placeholders and document required local setup in `README.md`.
