@@ -36,6 +36,11 @@
       [font]
       size = 11
     '';
+    xdg.configFile."rofi-host.rasi".text = ''
+      configuration {
+          font: "JetBrainsMono Nerd Font 14";
+      }
+    '';
   };
 
   system.stateVersion = "26.05";
