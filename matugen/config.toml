@@ -12,7 +12,6 @@ output_path = '~/.config/hypr/colors.conf'
 [templates.waybar]
 input_path = '~/.config/matugen/templates/waybar.css'
 output_path = '~/.config/waybar/colors.css'
-post_hook = 'pkill -USR2 waybar; true'
 
 [templates.rofi]
 input_path = '~/.config/matugen/templates/rofi.rasi'
