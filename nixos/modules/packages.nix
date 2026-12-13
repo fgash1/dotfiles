@@ -45,7 +45,6 @@
     yt-dlp
     zip
 
-    cargo
     cmake
     docker-buildx
     docker-compose
@@ -59,7 +58,6 @@
     pipx
     python3
     gcc
-    rustc
     tree-sitter
     uv
 
@@ -99,7 +97,6 @@
     chromium
     dbeaver-bin
     filezilla
-    libreoffice
     mpv
     obs-studio
     obsidian
