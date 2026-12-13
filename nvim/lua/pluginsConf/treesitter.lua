@@ -16,6 +16,7 @@ local languages = {
 	"twig",
 	"markdown",
 	"markdown_inline",
+    "nix",
 }
 
 require("nvim-treesitter").install(languages)
