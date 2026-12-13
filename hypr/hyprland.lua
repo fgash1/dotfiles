@@ -173,9 +173,6 @@ end
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-hl.bind("CTRL + I", hl.dsp.exec_cmd("pamixer -i 10"), { repeating = true })
-hl.bind("CTRL + O", hl.dsp.exec_cmd("pamixer -d 10"), { repeating = true })
-hl.bind("CTRL + M", hl.dsp.exec_cmd("pamixer -t"))
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pamixer -i 10"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("pamixer -d 10"), { locked = true, repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pamixer -t"), { locked = true })
