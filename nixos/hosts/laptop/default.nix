@@ -21,7 +21,6 @@
 
   services.thermald.enable = true;
 
-  # Defaults to services.xserver.enable; keeps libinput's touchpad udev rules without X
   services.libinput.enable = true;
 
   # Typing reaches libinput through kanata's virtual keyboard, which it only pairs with the touchpad if marked internal

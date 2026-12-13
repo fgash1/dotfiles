@@ -53,6 +53,7 @@
   '';
 
   programs.nix-ld.enable = true;
+  programs.direnv.enable = true;
 
   programs.fish.enable = true;
   programs.neovim = {

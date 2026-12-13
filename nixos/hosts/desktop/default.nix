@@ -67,7 +67,6 @@
     "widget.dmabuf.force-enabled" = true;
   };
 
-  # With power saving on, the card stops answering ARP and drops off the LAN
   networking.networkmanager.wifi.powersave = false;
   # In-kernel rtw88 keeps dropping this card, even with deep LPS and ASPM disabled
   boot.extraModulePackages = [ (config.boot.kernelPackages.callPackage ./rtl8821ce.nix { }) ];
@@ -77,8 +76,6 @@
     "rtw88_pci"
     "rtw88_core"
   ];
-  # btusb: the card's Bluetooth fails to resume from autosuspend (error -71) until a cold boot
-  # 8821ce: ignores NM powersave; its own LPS can leave the card associated but silent
   boot.extraModprobeConfig = ''
     options btusb enable_autosuspend=n
     options 8821ce rtw_power_mgnt=0
