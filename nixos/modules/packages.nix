@@ -93,10 +93,7 @@
     imv
     slurp
     wl-clipboard
-    # Unreleased upstream fix (Waybar PR 5013): workspace clicks send Lua dispatches
-    (waybar.overrideAttrs (old: {
-      patches = (old.patches or [ ]) ++ [ ../patches/waybar-hyprland-lua-dispatch.patch ];
-    }))
+    waybar
 
     audacity
     chromium
