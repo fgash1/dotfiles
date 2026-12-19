@@ -34,6 +34,15 @@
   box-shadow: var(--notification-shadow);
 }
 
+.floating-notifications {
+  backdrop-filter: blur(20px);
+}
+
+.floating-notifications .notification-row .notification-background .notification {
+  background: alpha(var(--noti-bg-darker), 0.6);
+  box-shadow: none;
+}
+
 .notification-row .notification-background .notification.critical {
   border-color: var(--error);
 }
@@ -94,6 +103,7 @@
 }
 
 .control-center {
+  backdrop-filter: blur(20px);
   border: var(--border);
   padding: 10px 6px;
 }
