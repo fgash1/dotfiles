@@ -35,7 +35,7 @@ return require("packer").startup(function(use)
 	use("L3MON4D3/LuaSnip")
 	use("saadparwaiz1/cmp_luasnip")
 	use("rafamadriz/friendly-snippets")
-	use("Exafunction/windsurf.nvim")
+	use("zbirenbaum/copilot.lua")
 
 	use("Yazeed1s/minimal.nvim")
 	use("rebelot/kanagawa.nvim")
