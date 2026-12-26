@@ -31,6 +31,7 @@
     rsync
     ripgrep
     sd
+    sox
     speedtest-cli
     starship
     strace
