@@ -87,6 +87,10 @@ hl.config({
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
     },
+
+    ecosystem = {
+        no_donation_nag = true,
+    },
 })
 
 hl.curve("snap", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.0 } } })
